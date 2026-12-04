@@ -1691,6 +1691,9 @@
   <script>
     let deferredInstallPrompt = null;
     const installButton = document.getElementById('install-app-button');
+    if (!window.matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
+      installButton.style.display = 'inline-block';
+    }
     window.addEventListener('beforeinstallprompt', event => {
       event.preventDefault();
       deferredInstallPrompt = event;
