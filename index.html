@@ -772,7 +772,7 @@
         target.innerHTML = '<p class="empty">Noch keine Folgen angelegt. Erstelle eine Folge, um Storys gemeinsam zu sammeln.</p>';
         return;
       }
-      const names = { draft: 'In Vorbereitung', recorded: 'Aufnahme abgeschlossen', published: 'Veröffentlicht' };
+      const names = { draft: 'In Vorbereitung', recorded: 'Aufgenommen', published: 'Veröffentlicht' };
       target.innerHTML = episodes.map(ep => {
         const links = episodeLinks.filter(link => link.episode_id === ep.id);
         const chosen = links.filter(link => link.status === 'in_episode').length;
@@ -945,6 +945,7 @@
       $('episode-release-date').value = activeEpisode.release_date || nextReleaseDate();
       $('episode-number').disabled = activeEpisode.status === 'published';
       $('episode-title').disabled = activeEpisode.status === 'published';
+      $('episode-release-date').disabled = activeEpisode.status === 'published';
       $('save-episode-button').disabled = activeEpisode.status === 'published';
       $('save-episode-button').textContent = 'Folge speichern';
       $('episode-workspace').classList.remove('hidden');
