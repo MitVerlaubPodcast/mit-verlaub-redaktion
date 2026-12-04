@@ -219,6 +219,177 @@
       .bottom-actions { justify-content: stretch; }
       .bottom-actions button { width: 100%; }
     }
+  
+    /* Mit Verlaub – gemeinsames Designsystem */
+    :root {
+      color-scheme: dark;
+      --mv-bg: #100b1d;
+      --mv-panel: #1b1430;
+      --mv-panel-2: #241a3b;
+      --mv-line: #3a2a55;
+      --mv-text: #fff;
+      --mv-muted: #c2b5d8;
+      --mv-pink: #f02f91;
+      --mv-purple: #8b35f5;
+    }
+    body {
+      background: radial-gradient(ellipse at 75% 0%, #351052 0, transparent 38%), var(--mv-bg);
+      color: var(--mv-text);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(9,5,17,.92);
+      border-bottom: 1px solid #302143;
+      box-shadow: 0 8px 30px #0002;
+      padding: 23px 16px 21px;
+    }
+    header h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      letter-spacing: -.8px;
+      font-weight: 900;
+    }
+    header p { color: #c2b5d8; font-size: 13px; }
+    header h1::first-letter { color: #f35aa9; }
+    main { max-width: 1160px; margin: 26px auto; }
+    .card, .story-detail-modal, .ai-modal {
+      background: linear-gradient(145deg, #211833, #171126);
+      color: var(--mv-text);
+      border: 1px solid var(--mv-line);
+      border-radius: 18px;
+      box-shadow: 0 15px 35px #0003;
+    }
+    h2, h3 { color: #fff; letter-spacing: -.25px; }
+    .muted, .story-summary, .story-meta, .section-kicker,
+    .episode-story-group .group-subtitle, .calendar-legend { color: var(--mv-muted); }
+    label { color: #eee5fa; }
+    input, select, textarea {
+      background: #171126;
+      color: #fff;
+      border: 1px solid #4a3768;
+      border-radius: 10px;
+    }
+    input::placeholder, textarea::placeholder { color: #9e8bb7; }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #a85cff;
+      border-color: #a85cff;
+    }
+    button, .button-link {
+      background: linear-gradient(105deg, var(--mv-purple), var(--mv-pink));
+      color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px #0002;
+      transition: transform .16s ease, filter .16s ease, border-color .16s ease;
+    }
+    button:hover, .button-link:hover { background: linear-gradient(105deg, #9c50ff, #ff4ba4); filter: brightness(1.05); }
+    button:active, .button-link:active { transform: translateY(1px); }
+    button.secondary {
+      background: #302344;
+      color: #f4eaff;
+      border: 1px solid #594276;
+      box-shadow: none;
+    }
+    button.secondary:hover { background: #412c5b; }
+    button.danger { background: #8f263d; }
+    button.publish-button { background: linear-gradient(105deg, #168b68, #20b981); }
+    button.record-button { background: linear-gradient(105deg, #a76b12, #d69b16); color: #fff; }
+    .home-menu-button {
+      background: linear-gradient(145deg, #271d3d, #1a1329);
+      color: #fff;
+      border: 1px solid var(--mv-line);
+      border-radius: 17px;
+      box-shadow: 0 8px 24px #0002;
+      min-height: 112px;
+    }
+    .home-menu-button:hover {
+      background: linear-gradient(145deg, #302047, #211632);
+      border-color: #8b35f5;
+      box-shadow: 0 10px 28px #0004;
+    }
+    .home-menu-icon {
+      background: linear-gradient(145deg, var(--mv-purple), var(--mv-pink));
+      border-radius: 14px;
+      box-shadow: 0 6px 18px #8b35f544;
+    }
+    .home-menu-button small { color: #c2b5d8; }
+    .home-menu-arrow { color: #c2a8e8; }
+    .stat, .editorial-stat, .next-episode {
+      background: #241a3b;
+      border: 1px solid #3a2a55;
+      border-radius: 13px;
+      color: #fff;
+    }
+    .story, .episode-card, .episode-story-group, .episode-story-row, .absence-row {
+      background: #1b1430;
+      border-color: #3a2a55;
+      border-radius: 13px;
+      color: #fff;
+    }
+    .story:hover, .episode-story-row:hover { background: #241a3b; border-color: #8b35f5; }
+    .episode-story-row.archived-row { background: #171126; color: #b7a9c9; }
+    .story-detail-modal .detail-value, .ai-output {
+      background: #171126;
+      border: 1px solid #3a2a55;
+      color: #f6efff;
+      border-radius: 10px;
+    }
+    .ai-topics { border-color: #4a3768; background: #1b1430; }
+    .story-picker-option {
+      background: #1b1430;
+      border-color: #3a2a55;
+      color: #fff;
+      border-radius: 13px;
+    }
+    .story-picker-option:hover { background: #241a3b; border-color: #8b35f5; }
+    .story-picker-option.selected { background: #302044; border-color: #c05cff; }
+    .story-picker-check { border-color: #8b76a7; }
+    .story-picker-option.selected .story-picker-check {
+      background: linear-gradient(135deg, var(--mv-purple), var(--mv-pink));
+      border-color: transparent;
+    }
+    .pill { background: #38264f; color: #eee2ff; }
+    .pill.published { background: #164b3c; color: #9af0c8; }
+    .pill.planned { background: #574019; color: #ffda8b; }
+    .pill.recorded { background: #293d68; color: #b9d1ff; }
+    .calendar-day {
+      background: #1b1430;
+      border-color: #3a2a55;
+      color: #fff;
+      border-radius: 11px;
+    }
+    .calendar-day.outside { background: #171126; color: #76698a; }
+    .calendar-day.today { border: 2px solid #f02f91; }
+    .calendar-day-number { color: #c2b5d8; }
+    .calendar-event.draft { background: #38264f; color: #e5d5f4; }
+    .calendar-event.recorded { background: #574019; color: #ffda8b; }
+    .calendar-event.published { background: #164b3c; color: #9af0c8; }
+    .calendar-absence { background: #392451; color: #e4c8ff; }
+    .absence-progress { background: #38264f; }
+    .absence-progress span { background: linear-gradient(90deg, var(--mv-purple), var(--mv-pink)); }
+    .calendar-day.has-absence { box-shadow: inset 0 3px #a76bdf; }
+    .message.error { background: #4a1d2b; color: #ffc2ce; border: 1px solid #79364a; }
+    .message.success { background: #164b3c; color: #b5f5d6; border: 1px solid #247a5d; }
+    .empty { color: #bba8d4; }
+    footer { color: #9e8bb7; }
+    .story-detail-actions, .episode-bottom-actions {
+      background: rgba(27,20,48,.96);
+      border-color: #3a2a55;
+    }
+    .episode-bottom-actions .danger {
+      background: #3b1b2a;
+      color: #ffb9c8;
+      border-color: #79364a;
+    }
+    button:focus-visible, .button-link:focus-visible {
+      outline: 2px solid #f35aa9;
+      outline-offset: 3px;
+    }
+    @media (max-width: 620px) {
+      header { padding: 20px 14px 18px; }
+      main { margin-top: 18px; }
+      .home-menu-button { min-height: 96px; }
+    }
+
   </style>
 </head>
 <body>
