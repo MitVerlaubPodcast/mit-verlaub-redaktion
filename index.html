@@ -390,6 +390,43 @@
       .home-menu-button { min-height: 96px; }
     }
 
+  
+    .redaktion-brand {
+      text-align:center;
+      margin: 4px auto 30px;
+      padding: 18px 10px 4px;
+    }
+    .redaktion-brand .brand-main {
+      display:block;
+      color:#fff;
+      font-size:clamp(43px,8vw,68px);
+      line-height:.82;
+      font-weight:900;
+      font-style:italic;
+      letter-spacing:-3.5px;
+      text-shadow:0 5px 22px #0006;
+    }
+    .redaktion-brand .brand-sub {
+      display:block;
+      margin-top:12px;
+      color:#f35aa9;
+      font-size:clamp(14px,2.7vw,20px);
+      font-weight:900;
+      font-style:italic;
+      letter-spacing:.25px;
+    }
+    .redaktion-brand .brand-caption {
+      margin:13px 0 0;
+      color:#c2b5d8;
+      font-size:12px;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+    }
+    @media(max-width:620px) {
+      .redaktion-brand { margin-bottom:24px; padding-top:10px; }
+      .redaktion-brand .brand-main { letter-spacing:-2.5px; }
+    }
+
   </style>
 </head>
 <body>
@@ -420,6 +457,7 @@
 
     <section id="app" class="hidden">
       <section class="card hidden" id="home-menu-card">
+        <div class="redaktion-brand" aria-label="Mit Verlaub – Best of Reddit Stories"><span class="brand-main">Mit<br>Verlaub</span><span class="brand-sub">— Best of Reddit Stories</span><p class="brand-caption">Redaktion</p></div>
         <h2 style="margin-bottom:6px">Was möchtest du öffnen?</h2>
         <p id="signed-in" class="muted" style="margin:0 0 18px">Dein Redaktionsbereich auf einen Blick.</p>
         <div class="home-menu-grid">
