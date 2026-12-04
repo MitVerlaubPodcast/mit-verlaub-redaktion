@@ -170,6 +170,17 @@
       .episode-bottom-actions button { min-width:0; width:100%; }
     }
 
+
+    .calendar-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.calendar-nav{display:flex;align-items:center;gap:8px}.calendar-nav button{min-width:40px;padding:9px 12px}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:14px}.calendar-weekday{text-align:center;color:#777;font-size:12px;font-weight:bold;padding:5px 0}
+    .calendar-day{min-height:105px;padding:9px;border:1px solid #e8e8e8;border-radius:10px;background:#fff;min-width:0}.calendar-day.outside{background:#fafafa;color:#bbb}.calendar-day.today{border:2px solid #333}.calendar-day.has-absence{box-shadow:inset 0 3px #8b5cf6}
+    .calendar-day-number{font-size:12px;font-weight:bold;color:#777}.calendar-event{display:block;width:100%;margin-top:7px;padding:7px 8px;border:0;border-radius:8px;text-align:left;font-size:11px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}.calendar-event.draft{background:#eee;color:#555}.calendar-event.recorded{background:#fff0bd;color:#805500}.calendar-event.published{background:#e2f4e5;color:#23662b}.calendar-event strong{display:block;font-size:12px}
+    .calendar-absence{display:block;margin-top:6px;padding:5px 6px;border-radius:7px;background:#eee7ff;color:#56328b;font-size:10px;line-height:1.3}.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:13px;color:#666;font-size:12px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+    .editorial-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.editorial-stat{background:#f5f5f5;padding:14px;border-radius:10px}.editorial-stat strong{display:block;font-size:27px;margin-bottom:3px}.editorial-stat small{color:#666;font-size:12px}
+    .absence-row{border:1px solid #e7e7e7;border-radius:10px;padding:12px;margin-top:9px}.absence-progress{height:8px;background:#eee;border-radius:20px;overflow:hidden;margin-top:8px}.absence-progress span{display:block;height:100%;background:#8b5cf6;border-radius:20px}.absence-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}.absence-form .field{margin:0}.absence-form button{min-height:42px}
+    button.record-button{background:#d69b16;color:#211600}button.record-button:hover{background:#bd8610}button.record-button:disabled{background:#f0e2b9;color:#76633b}.pill.recorded{background:#fff0bd;color:#805500}
+    @media(max-width:760px){.calendar-day{min-height:85px;padding:6px}.calendar-event{padding:6px 5px;font-size:10px}.absence-form{grid-template-columns:1fr 1fr}.absence-form button{grid-column:1/-1}}
+    @media(max-width:520px){.calendar-grid{gap:3px}.calendar-day{min-height:68px;padding:4px 3px;border-radius:7px}.calendar-day-number{font-size:10px}.calendar-event{margin-top:4px;padding:4px 3px;font-size:9px}.calendar-event strong{font-size:10px}.calendar-absence{font-size:8px;padding:3px}.editorial-stats{grid-template-columns:1fr 1fr}.absence-form{grid-template-columns:1fr}.absence-form button{grid-column:auto}}
     @media (max-width: 620px) {
       header h1 { font-size: 28px; }
       .grid, .stats { grid-template-columns: 1fr; }
@@ -249,6 +260,16 @@
           </div>
         </div>
       </div>
+      <section class="card" id="editorial-calendar-card">
+        <div class="calendar-head"><div><h2 style="margin:0 0 5px">Aufnahmekalender</h2><p class="muted" style="margin:0">Jeder Montag ist ein Veröffentlichungstermin. Gelb bedeutet aufgenommen, Grün bedeutet veröffentlicht.</p></div><div class="calendar-nav"><button id="calendar-prev" class="secondary" type="button" aria-label="Vorheriger Monat">‹</button><strong id="calendar-month-label"></strong><button id="calendar-next" class="secondary" type="button" aria-label="Nächster Monat">›</button></div></div>
+        <div class="editorial-stats"><div class="editorial-stat"><strong id="safe-weeks">0</strong><small>Wochen aktuell safe</small></div><div class="editorial-stat"><strong id="recorded-total">0</strong><small>Aufgenommene Folgen im Vorrat</small></div><div class="editorial-stat"><strong id="next-gap">–</strong><small>Nächste freie Veröffentlichung</small></div></div>
+        <div id="calendar-grid" class="calendar-grid" aria-live="polite"></div>
+        <div class="calendar-legend"><span><i class="legend-dot" style="background:#d69b16"></i>Aufgenommen · zählt als Vorrat</span><span><i class="legend-dot" style="background:#23934b"></i>Veröffentlicht</span><span><i class="legend-dot" style="background:#bbb"></i>Geplant / Entwurf</span><span><i class="legend-dot" style="background:#8b5cf6"></i>Abwesenheit</span></div>
+        <div style="border-top:1px solid #eee;margin-top:22px;padding-top:18px"><div class="topbar"><div><h3 style="margin:0 0 4px">Urlaub & Abwesenheiten</h3><p class="muted" style="margin:0">Wir berechnen automatisch, wie viele Montagsfolgen ihr für die Abwesenheit braucht.</p></div></div>
+          <form id="absence-form" class="absence-form" style="margin-top:14px"><div class="field"><label for="absence-person">Person</label><select id="absence-person" required><option value="Rahel">Rahel</option><option value="Patrick">Patrick</option></select></div><div class="field"><label for="absence-start">Von</label><input id="absence-start" type="date" required></div><div class="field"><label for="absence-end">Bis</label><input id="absence-end" type="date" required></div><div class="field"><label for="absence-note">Notiz (optional)</label><input id="absence-note" type="text" maxlength="120" placeholder="z. B. Urlaub"></div><button type="submit">+ Abwesenheit eintragen</button></form>
+          <div id="absence-list" style="margin-top:12px"><p class="empty">Abwesenheiten werden geladen …</p></div>
+        </div>
+      </section>
       <section class="card hidden" id="episode-list-card">
         <div class="topbar"><div><h2 style="margin-bottom:5px">Folgen</h2><p class="muted" style="margin:0">Storys auswählen, Aufnahme vorbereiten und Folgen abschließen.</p></div></div>
         <div id="episode-list"><p class="empty">Folgen werden geladen …</p></div>
@@ -263,6 +284,7 @@
           <div class="episode-form-grid">
             <div class="field"><label for="episode-number">Folgenummer *</label><input id="episode-number" type="number" min="1" step="1" required></div>
             <div class="field"><label for="episode-title">Interner Folgentitel</label><input id="episode-title" maxlength="250" placeholder="z. B. Er rächt sich an der Liebe seines Lebens"></div>
+            <div class="field"><label for="episode-release-date">Veröffentlichung am (Montag)</label><input id="episode-release-date" type="date" required></div>
           </div>
         </form>
         <div id="episode-workspace" class="hidden">
@@ -292,6 +314,7 @@
           <button id="delete-episode-button" class="danger" type="button">Folge löschen</button>
           <div class="episode-bottom-right">
             <button id="save-episode-button" class="secondary" type="button">Folge speichern</button>
+            <button id="record-episode-button" class="record-button" type="button" disabled>Als aufgenommen markieren</button>
             <button id="finalize-episode-button" class="publish-button" type="button" disabled>Folge veröffentlichen</button>
           </div>
         </div>
@@ -452,6 +475,8 @@
     let currentUser = null;
     let activeEpisode = null;
     let episodeLinkRows = [];
+    let absences = [];
+    let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let pendingAiResult = null;
     let pendingAiSource = "";
     let activeAiResult = null;
@@ -660,6 +685,7 @@
       activeEpisode = null;
       $('overview-card').classList.remove('hidden');
       $('stats-card').classList.remove('hidden');
+      $('editorial-calendar-card').classList.toggle('hidden', tab !== 'database');
       $('episode-list-card').classList.toggle('hidden', tab !== 'episodes');
       $('episode-editor-card').classList.add('hidden');
       $('editor-card').classList.add('hidden');
@@ -672,6 +698,7 @@
     function showEpisodeEditor() {
       $('stats-card').classList.add('hidden');
       $('overview-card').classList.add('hidden');
+      $('editorial-calendar-card').classList.add('hidden');
       $('episode-list-card').classList.add('hidden');
       $('story-list-card').classList.add('hidden');
       $('editor-card').classList.add('hidden');
@@ -705,6 +732,8 @@
       renderEpisodeList();
       updateStats();
       renderStories();
+      await loadEditorialAbsences();
+      renderEditorialCalendar();
       if (activeEpisode) {
         const refreshed = episodes.find(ep => ep.id === activeEpisode.id);
         if (refreshed) { activeEpisode = refreshed; await loadEpisodeWorkspace(); }
@@ -837,8 +866,10 @@
       $('open-story-picker').disabled = activeEpisode?.status === 'published';
       const finalized = episodeLinkRows.length > 0 && episodeLinkRows.every(link => link.status !== 'open');
       const hasSelected = episodeLinkRows.some(link => link.status === 'in_episode');
-      $('finalize-episode-button').disabled = !activeEpisode || activeEpisode.status === 'published' || !finalized || !hasSelected;
-      $('finalize-episode-button').textContent = activeEpisode?.status === 'published' ? 'Bereits veröffentlicht' : 'Folge veröffentlichen';
+      $('record-episode-button').disabled = !activeEpisode || activeEpisode.status !== 'draft' || !finalized || !hasSelected;
+      $('record-episode-button').textContent = activeEpisode?.status === 'recorded' ? 'Aufnahme erledigt ✓' : activeEpisode?.status === 'published' ? 'Bereits veröffentlicht' : 'Als aufgenommen markieren';
+      $('finalize-episode-button').disabled = !activeEpisode || activeEpisode.status !== 'recorded' || !finalized || !hasSelected;
+      $('finalize-episode-button').textContent = activeEpisode?.status === 'published' ? 'Bereits veröffentlicht' : activeEpisode?.status !== 'recorded' ? 'Erst Aufnahme markieren' : 'Folge veröffentlichen';
       $('save-episode-button').disabled = activeEpisode?.status === 'published';
       $('delete-episode-button').disabled = !activeEpisode;
       $('delete-episode-button').classList.toggle('hidden', !activeEpisode);
@@ -911,6 +942,7 @@
       $('episode-id').value = activeEpisode.id;
       $('episode-number').value = activeEpisode.episode_number;
       $('episode-title').value = activeEpisode.title || '';
+      $('episode-release-date').value = activeEpisode.release_date || nextReleaseDate();
       $('episode-number').disabled = activeEpisode.status === 'published';
       $('episode-title').disabled = activeEpisode.status === 'published';
       $('save-episode-button').disabled = activeEpisode.status === 'published';
@@ -930,6 +962,7 @@
       $('episode-id').value = episode.id;
       $('episode-number').value = episode.episode_number;
       $('episode-title').value = episode.title || '';
+      $('episode-release-date').value = episode.release_date || nextReleaseDate();
       $('episode-workspace').classList.remove('hidden');
       showEpisodeEditor();
       await loadEpisodeWorkspace();
@@ -941,8 +974,10 @@
       $('episode-id').value = '';
       $('episode-number').value = nextNumber;
       $('episode-title').value = 'Folge ' + nextNumber;
+      $('episode-release-date').value = nextReleaseDate();
       $('episode-number').disabled = false;
       $('episode-title').disabled = false;
+      $('episode-release-date').disabled = false;
       $('episode-workspace').classList.add('hidden');
       $('episode-editor-heading').textContent = 'Neue Folge erstellen';
       $('episode-editor-status').textContent = 'Neue Folge · Storys können nach dem Speichern hinzugefügt werden.';
@@ -967,7 +1002,10 @@
       if (!Number.isInteger(number) || number < 1) return showMessage('Bitte eine gültige Folgenummer eingeben.', 'error');
       const title = $('episode-title').value.trim() || 'Folge ' + number;
       const id = $('episode-id').value;
-      const payload = { episode_number: number, title, updated_at: new Date().toISOString() };
+      const releaseDate = $('episode-release-date').value;
+      if (!releaseDate) return showMessage('Bitte einen Veröffentlichungstermin auswählen.', 'error');
+      if (new Date(releaseDate + 'T12:00:00').getDay() !== 1) return showMessage('Der Veröffentlichungstermin muss ein Montag sein.', 'error');
+      const payload = { episode_number: number, title, release_date: releaseDate, updated_at: new Date().toISOString() };
       let result;
       if (id) {
         result = await db.from('episodes').update(payload).eq('id', id).select().single();
@@ -984,6 +1022,19 @@
     });
 
     $('save-episode-button').addEventListener('click', () => $('episode-form').requestSubmit());
+
+    $('record-episode-button').addEventListener('click', async () => {
+      if (!activeEpisode || activeEpisode.status !== 'draft') return;
+      const ready = episodeLinkRows.length > 0 && episodeLinkRows.every(link => link.status === 'in_episode' || link.status === 'archived') && episodeLinkRows.some(link => link.status === 'in_episode');
+      if (!ready) return showMessage('Bitte ordne zuerst alle Storys zu und markiere mindestens eine Story als „In der Folge“.', 'error');
+      const button = $('record-episode-button');
+      button.disabled = true; button.textContent = 'Wird gespeichert …';
+      const { error } = await db.from('episodes').update({ status: 'recorded', updated_at: new Date().toISOString() }).eq('id', activeEpisode.id);
+      if (error) { button.disabled = false; button.textContent = 'Als aufgenommen markieren'; return showMessage('Aufnahme-Status konnte nicht gespeichert werden: ' + error.message, 'error'); }
+      const id = activeEpisode.id;
+      await loadEpisodes(); await openEpisode(id);
+      showMessage('Folge ' + activeEpisode.episode_number + ' ist als aufgenommen markiert und zählt jetzt zu eurem Vorrat.');
+    });
 
     $('open-story-picker').addEventListener('click', openStoryPicker);
     $('close-story-picker').addEventListener('click', closeStoryPicker);
@@ -1109,6 +1160,7 @@
       const chosen = episodeLinkRows.filter(link => link.status === 'in_episode');
       if (unresolved.length) return showMessage('Bitte markiere jede Story als „In der Folge“ oder „Archiviert“.', 'error');
       if (!chosen.length) return showMessage('Markiere mindestens eine Story als „In der Folge“.', 'error');
+      if (activeEpisode.status !== 'recorded') return showMessage('Markiere die Folge zuerst als aufgenommen.', 'error');
       const confirmed = window.confirm('Folge ' + activeEpisode.episode_number + ' veröffentlichen und ' + chosen.length + ' ausgewählte Storys auf der öffentlichen Website freigeben?');
       if (!confirmed) return;
       const button = $('finalize-episode-button');
@@ -1134,6 +1186,79 @@
     $('episode-list').addEventListener('click', event => {
       const button = event.target.closest('[data-open-episode]');
       if (button) openEpisode(button.dataset.openEpisode);
+    });
+
+    function localISODate(date) { return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0'); }
+    function dateFromISO(value) { const [y,m,d]=String(value).split('-').map(Number); return new Date(y,m-1,d,12); }
+    function nextMondayDate(from=new Date()) { const d=new Date(from.getFullYear(),from.getMonth(),from.getDate(),12); const delta=(8-d.getDay())%7||7; d.setDate(d.getDate()+delta); return d; }
+    function nextReleaseDate() {
+      const next=nextMondayDate(); const dates=episodes.filter(ep=>ep.release_date).map(ep=>dateFromISO(ep.release_date)).sort((a,b)=>a-b);
+      if(!dates.length)return localISODate(next);
+      const after=new Date(dates[dates.length-1]); after.setDate(after.getDate()+7);
+      return localISODate(after>next?after:next);
+    }
+    function mondaysBetween(startValue,endValue) {
+      if(!startValue||!endValue)return [];
+      const start=dateFromISO(startValue),end=dateFromISO(endValue),out=[];
+      for(const d=new Date(start);d<=end;d.setDate(d.getDate()+1))if(d.getDay()===1)out.push(localISODate(d));
+      return out;
+    }
+    async function loadEditorialAbsences() {
+      const {data,error}=await db.from('editorial_absences').select('*').order('start_date',{ascending:true});
+      if(error){absences=[];$('absence-list').innerHTML='<p class="muted">Abwesenheiten konnten nicht geladen werden: '+escapeHTML(error.message)+'</p>';return;}
+      absences=data||[];renderAbsenceList();
+    }
+    function renderAbsenceList() {
+      const target=$('absence-list');
+      if(!absences.length){target.innerHTML='<p class="empty">Noch keine Abwesenheiten eingetragen.</p>';return;}
+      target.innerHTML=absences.map(item=>{
+        const dates=mondaysBetween(item.start_date,item.end_date);
+        const covered=dates.filter(date=>episodes.some(ep=>ep.release_date===date&&(ep.status==='recorded'||ep.status==='published'))).length;
+        const missing=Math.max(0,dates.length-covered),percent=dates.length?Math.round(covered/dates.length*100):0;
+        return '<article class="absence-row"><div class="topbar"><div><strong>'+escapeHTML(item.person)+' · '+dateFromISO(item.start_date).toLocaleDateString('de-DE')+' bis '+dateFromISO(item.end_date).toLocaleDateString('de-DE')+'</strong><div class="muted" style="margin-top:4px">'+escapeHTML(item.note||'Abwesenheit')+'</div></div><button class="secondary" type="button" data-delete-absence="'+item.id+'">Entfernen</button></div><div class="muted" style="margin-top:9px">'+dates.length+' Montagsfolgen benötigt · '+covered+' abgesichert · '+(missing?missing+' fehlen noch':'vollständig abgesichert')+'</div><div class="absence-progress"><span style="width:'+percent+'%"></span></div></article>';
+      }).join('');
+    }
+    function renderEditorialCalendar() {
+      if(!$('calendar-grid'))return;
+      const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
+      $('calendar-month-label').textContent=calendarMonth.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+      const first=new Date(year,month,1,12),offset=(first.getDay()+6)%7,start=new Date(year,month,1-offset,12);
+      const total=Math.ceil((offset+new Date(year,month+1,0).getDate())/7)*7,today=localISODate(new Date());
+      const heads=['Mo','Di','Mi','Do','Fr','Sa','So'].map(day=>'<div class="calendar-weekday">'+day+'</div>').join('');
+      let cells='';
+      for(let i=0;i<total;i++){
+        const day=new Date(start);day.setDate(start.getDate()+i);const iso=localISODate(day);
+        const ep=episodes.find(item=>item.release_date===iso);
+        const absent=day.getDay()===1?absences.filter(a=>a.start_date<=iso&&a.end_date>=iso):[];
+        const cls=['calendar-day',day.getMonth()!==month?'outside':'',iso===today?'today':'',absent.length?'has-absence':''].filter(Boolean).join(' ');
+        let event='';
+        if(ep){const state=ep.status==='published'?'published':ep.status==='recorded'?'recorded':'draft';const label=ep.status==='published'?'Veröffentlicht':ep.status==='recorded'?'Aufgenommen':'In Vorbereitung';event='<button type="button" class="calendar-event '+state+'" data-open-calendar-episode="'+ep.id+'"><strong>Folge '+escapeHTML(ep.episode_number)+'</strong>'+label+'</button>';}
+        const away=absent.map(a=>'<span class="calendar-absence">'+escapeHTML(a.person)+' abwesend</span>').join('');
+        cells+='<div class="'+cls+'"><div class="calendar-day-number">'+day.getDate()+'</div>'+event+away+'</div>';
+      }
+      $('calendar-grid').innerHTML=heads+cells;
+      const next=nextMondayDate();let safe=0,gap=null;
+      for(let i=0;i<52;i++){const d=new Date(next);d.setDate(next.getDate()+i*7);const ep=episodes.find(item=>item.release_date===localISODate(d));if(ep&&(ep.status==='recorded'||ep.status==='published'))safe++;else{gap=d;break;}}
+      $('safe-weeks').textContent=safe;
+      $('recorded-total').textContent=episodes.filter(ep=>ep.status==='recorded'&&ep.release_date&&ep.release_date>=localISODate(next)).length;
+      $('next-gap').textContent=gap?gap.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}):'–';
+    }
+    $('calendar-prev').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderEditorialCalendar();});
+    $('calendar-next').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderEditorialCalendar();});
+    $('calendar-grid').addEventListener('click',event=>{const b=event.target.closest('[data-open-calendar-episode]');if(b)openEpisode(b.dataset.openCalendarEpisode);});
+    $('absence-form').addEventListener('submit',async event=>{
+      event.preventDefault();const start=$('absence-start').value,end=$('absence-end').value;
+      if(!start||!end||end<start)return showMessage('Bitte einen gültigen Abwesenheitszeitraum auswählen.','error');
+      const {error}=await db.from('editorial_absences').insert({person:$('absence-person').value,start_date:start,end_date:end,note:$('absence-note').value.trim(),created_by:currentUser?.id||null});
+      if(error)return showMessage('Abwesenheit konnte nicht gespeichert werden: '+error.message,'error');
+      $('absence-form').reset();await loadEditorialAbsences();renderEditorialCalendar();showMessage('Abwesenheit eingetragen. Der benötigte Folgenvorrat wurde neu berechnet.');
+    });
+    $('absence-list').addEventListener('click',async event=>{
+      const b=event.target.closest('[data-delete-absence]');if(!b)return;
+      if(!window.confirm('Diese Abwesenheit wirklich entfernen?'))return;
+      const {error}=await db.from('editorial_absences').delete().eq('id',b.dataset.deleteAbsence);
+      if(error)return showMessage('Abwesenheit konnte nicht entfernt werden: '+error.message,'error');
+      await loadEditorialAbsences();renderEditorialCalendar();showMessage('Abwesenheit entfernt.');
     });
     $('edit-current-episode-button').addEventListener('click', async () => {
       const newest = [...episodes].sort((a, b) =>
