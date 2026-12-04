@@ -118,6 +118,16 @@
     .empty { padding: 22px 0; color: #666; text-align: center; }
     footer { text-align: center; padding: 0 16px 28px; color: #777; font-size: 12px; }
 
+    .home-menu-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .home-menu-button{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:14px;text-align:left;padding:18px;background:#fff;color:#222;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 2px 9px #00000008;transition:transform .15s,border-color .15s,box-shadow .15s}
+    .home-menu-button:hover{background:#fafafa;border-color:#aaa;transform:translateY(-1px);box-shadow:0 5px 16px #0000000c}
+    .home-menu-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:#111;color:#fff;font-size:25px}
+    .home-menu-button strong,.home-menu-button small{display:block}
+    .home-menu-button strong{font-size:17px;margin-bottom:4px}
+    .home-menu-button small{font-size:13px;font-weight:normal;color:#777;line-height:1.35}
+    .home-menu-arrow{font-size:27px;color:#999}
+    .view-back{margin-bottom:14px}
+    @media(min-width:700px){.home-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-menu-button{grid-template-columns:1fr;align-content:start;min-height:180px}.home-menu-icon{margin-bottom:4px}.home-menu-arrow{display:none}}
     .nav-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
     .nav-tabs button.active { background:#111; color:#fff; }
     .episode-card { border:1px solid #e7e7e7; border-radius:12px; padding:16px; margin-top:12px; }
@@ -238,6 +248,28 @@
     </section>
 
     <section id="app" class="hidden">
+      <section class="card hidden" id="home-menu-card">
+        <h2 style="margin-bottom:6px">Was möchtest du öffnen?</h2>
+        <p class="muted" style="margin:0 0 18px">Dein Redaktionsbereich auf einen Blick.</p>
+        <div class="home-menu-grid">
+          <button type="button" class="home-menu-button" data-open-view="calendar">
+            <span class="home-menu-icon">▦</span>
+            <span><strong>Aufnahmekalender</strong><small>Aufnahmen, Veröffentlichungstermine und Urlaub planen</small></span>
+            <span class="home-menu-arrow">›</span>
+          </button>
+          <button type="button" class="home-menu-button" data-open-view="stories">
+            <span class="home-menu-icon">▤</span>
+            <span><strong>Story-Archiv</strong><small>Reddit-Storys finden, bearbeiten und Folgen zuordnen</small></span>
+            <span class="home-menu-arrow">›</span>
+          </button>
+          <button type="button" class="home-menu-button" data-open-view="episodes">
+            <span class="home-menu-icon">♫</span>
+            <span><strong>Folgen-Übersicht</strong><small>Folgen vorbereiten, aufnehmen und abschließen</small></span>
+            <span class="home-menu-arrow">›</span>
+          </button>
+        </div>
+      </section>
+
       <div class="card" id="stats-card">
         <h2 style="margin-bottom:14px">Auf einen Blick</h2>
         <div class="stats">
@@ -268,7 +300,8 @@
           </div>
         </div>
       </div>
-      <section class="card" id="editorial-calendar-card">
+      <section class="card hidden" id="editorial-calendar-card">
+        <button type="button" class="secondary view-back" data-back-home>← Zur Übersicht</button>
         <div class="calendar-head"><div><h2 style="margin:0 0 5px">Aufnahmekalender</h2><p class="muted" style="margin:0">Jeder Montag ist ein Veröffentlichungstermin. Gelb bedeutet aufgenommen, Grün bedeutet veröffentlicht.</p></div><div class="calendar-nav"><button id="calendar-prev" class="secondary" type="button" aria-label="Vorheriger Monat">‹</button><strong id="calendar-month-label"></strong><button id="calendar-next" class="secondary" type="button" aria-label="Nächster Monat">›</button></div></div>
         <div class="editorial-stats"><div class="editorial-stat"><strong id="safe-weeks">0</strong><small>Wochen aktuell safe</small></div><div class="editorial-stat"><strong id="recorded-total">0</strong><small>Aufgenommene Folgen im Vorrat</small></div><div class="editorial-stat"><strong id="next-gap">–</strong><small>Nächste freie Veröffentlichung</small></div></div>
         <div id="calendar-grid" class="calendar-grid" aria-live="polite"></div>
@@ -279,6 +312,7 @@
         </div>
       </section>
       <section class="card hidden" id="episode-list-card">
+        <button type="button" class="secondary view-back" data-back-home>← Zur Übersicht</button>
         <div class="topbar"><div><h2 style="margin-bottom:5px">Folgen</h2><p class="muted" style="margin:0">Storys auswählen, Aufnahme vorbereiten und Folgen abschließen.</p></div></div>
         <div id="episode-list"><p class="empty">Folgen werden geladen …</p></div>
       </section>
@@ -428,7 +462,8 @@
         </form>
       </section>
 
-      <section class="card" id="story-list-card">
+      <section class="card hidden" id="story-list-card">
+        <button type="button" class="secondary view-back" data-back-home>← Zur Übersicht</button>
         <h2>Story-Archiv</h2>
         <p class="muted">Alle Storys bleiben dauerhaft erhalten. Eine Folgenzuordnung ändert oder löscht die Story selbst nicht.</p>
         <div class="toolbar">
@@ -689,17 +724,19 @@
       showEditorView();
     }
 
-    function showHomeView(tab = 'database') {
+    function showHomeView(view = 'home') {
       activeEpisode = null;
-      $('overview-card').classList.remove('hidden');
-      $('stats-card').classList.remove('hidden');
-      $('editorial-calendar-card').classList.toggle('hidden', tab !== 'database');
-      $('episode-list-card').classList.toggle('hidden', tab !== 'episodes');
+      // Alte Aufrufe der bisherigen Datenbank-Ansicht führen zurück zum neuen Startmenü.
+      if (view === 'database') view = 'home';
+      $('home-menu-card').classList.toggle('hidden', view !== 'home');
+      $('stats-card').classList.toggle('hidden', view !== 'home');
+      $('overview-card').classList.toggle('hidden', view !== 'home');
+      $('editorial-calendar-card').classList.toggle('hidden', view !== 'calendar');
+      $('episode-list-card').classList.toggle('hidden', view !== 'episodes');
+      $('story-list-card').classList.toggle('hidden', view !== 'stories');
       $('episode-editor-card').classList.add('hidden');
       $('editor-card').classList.add('hidden');
-      $('story-list-card').classList.toggle('hidden', tab !== 'database');
-      $('show-episodes-tab').classList.toggle('active', tab === 'episodes');
-      $('new-story-button').classList.remove('hidden');
+      $('new-story-button').classList.toggle('hidden', view !== 'home');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1291,6 +1328,12 @@
     $('new-episode-button').addEventListener('click', createEpisode);
     $('episode-back-button').addEventListener('click', async () => { await loadAll(); showHomeView('database'); });
     $('show-episodes-tab').addEventListener('click', () => showHomeView('episodes'));
+    document.querySelectorAll('[data-open-view]').forEach(button => {
+      button.addEventListener('click', () => showHomeView(button.dataset.openView));
+    });
+    document.querySelectorAll('[data-back-home]').forEach(button => {
+      button.addEventListener('click', () => showHomeView('home'));
+    });
     const homeHeaderLink = $('home-header-link');
     const returnToHome = async () => {
       if (!currentUser) return;
