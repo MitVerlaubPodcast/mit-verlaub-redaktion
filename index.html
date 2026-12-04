@@ -250,7 +250,7 @@
     <section id="app" class="hidden">
       <section class="card hidden" id="home-menu-card">
         <h2 style="margin-bottom:6px">Was möchtest du öffnen?</h2>
-        <p class="muted" style="margin:0 0 18px">Dein Redaktionsbereich auf einen Blick.</p>
+        <p id="signed-in" class="muted" style="margin:0 0 18px">Dein Redaktionsbereich auf einen Blick.</p>
         <div class="home-menu-grid">
           <button type="button" class="home-menu-button" data-open-view="calendar">
             <span class="home-menu-icon">▦</span>
@@ -290,12 +290,9 @@
         <div class="topbar">
           <div>
             <h2 style="margin-bottom:5px">Produktionsübersicht</h2>
-            <p id="signed-in" class="muted" style="margin:0"></p>
+            <p class="muted" style="margin:0">Redaktionsbereich</p>
           </div>
           <div class="toolbar" style="flex:0 0 auto">
-            <button id="new-story-button" type="button">+ Story anlegen</button>
-            <button id="new-episode-button" class="secondary" type="button" style="white-space:nowrap">+ Folge erstellen</button>
-            <button id="show-episodes-tab" class="secondary" type="button">Alle Folgen</button>
             <button id="refresh-button" class="secondary" type="button">Aktualisieren</button>
           </div>
         </div>
@@ -313,7 +310,7 @@
       </section>
       <section class="card hidden" id="episode-list-card">
         <button type="button" class="secondary view-back" data-back-home>← Zur Übersicht</button>
-        <div class="topbar"><div><h2 style="margin-bottom:5px">Folgen</h2><p class="muted" style="margin:0">Storys auswählen, Aufnahme vorbereiten und Folgen abschließen.</p></div></div>
+        <div class="topbar"><div><h2 style="margin-bottom:5px">Folgen</h2><p class="muted" style="margin:0">Storys auswählen, Aufnahme vorbereiten und Folgen abschließen.</p></div><div class="toolbar" style="flex:0 0 auto"><button id="new-episode-button" type="button">+ Folge erstellen</button><button id="refresh-button-episodes" class="secondary" type="button">Aktualisieren</button></div></div>
         <div id="episode-list"><p class="empty">Folgen werden geladen …</p></div>
       </section>
       <section class="card hidden" id="episode-editor-card">
@@ -463,9 +460,8 @@
       </section>
 
       <section class="card hidden" id="story-list-card">
+        <div class="topbar"><div><h2>Story-Archiv</h2><p class="muted" style="margin:0">Alle Storys bleiben dauerhaft erhalten. Eine Folgenzuordnung ändert oder löscht die Story selbst nicht.</p></div><button id="new-story-button" type="button">+ Story anlegen</button></div>
         <button type="button" class="secondary view-back" data-back-home>← Zur Übersicht</button>
-        <h2>Story-Archiv</h2>
-        <p class="muted">Alle Storys bleiben dauerhaft erhalten. Eine Folgenzuordnung ändert oder löscht die Story selbst nicht.</p>
         <div class="toolbar">
           <input id="search-filter" type="search" placeholder="Titel oder Reddit-Link suchen">
           <select id="history-filter" aria-label="Nach Folgenverlauf filtern">
@@ -730,14 +726,14 @@
       // Alte Aufrufe der bisherigen Datenbank-Ansicht führen zurück zum neuen Startmenü.
       if (view === 'database') view = 'home';
       $('home-menu-card').classList.toggle('hidden', view !== 'home');
-      $('stats-card').classList.toggle('hidden', view !== 'home');
-      $('overview-card').classList.toggle('hidden', view !== 'home');
+      $('stats-card').classList.add('hidden');
+      $('overview-card').classList.add('hidden');
       $('editorial-calendar-card').classList.toggle('hidden', view !== 'calendar');
       $('episode-list-card').classList.toggle('hidden', view !== 'episodes');
       $('story-list-card').classList.toggle('hidden', view !== 'stories');
       $('episode-editor-card').classList.add('hidden');
       $('editor-card').classList.add('hidden');
-      $('new-story-button').classList.toggle('hidden', view !== 'home');
+      $('new-story-button').classList.toggle('hidden', view !== 'stories');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1329,7 +1325,6 @@
     });
     $('new-episode-button').addEventListener('click', createEpisode);
     $('episode-back-button').addEventListener('click', async () => { await loadAll(); showHomeView('database'); });
-    $('show-episodes-tab').addEventListener('click', () => showHomeView('episodes'));
     document.querySelectorAll('[data-open-view]').forEach(button => {
       button.addEventListener('click', () => showHomeView(button.dataset.openView));
     });
@@ -1717,6 +1712,7 @@
     });
 
     $('refresh-button').addEventListener('click', loadAll);
+    $('refresh-button-episodes').addEventListener('click', loadAll);
 
     db.auth.onAuthStateChange((_event, session) => {
       setLoggedIn(session?.user ?? null);
