@@ -1180,9 +1180,11 @@
         if (error) { button.textContent = 'Erneut versuchen'; showMessage('Eine Story konnte nicht veröffentlicht werden: ' + error.message + '. Die Folge wurde noch nicht als abgeschlossen markiert.', 'error'); return; }
       }
       const releaseDate = $('episode-release-date').value;
+      const publishNumber = Number($('episode-number').value);
+      if (!Number.isInteger(publishNumber) || publishNumber < 1) return showMessage('Bitte eine gültige Folgenummer eingeben.', 'error');
       if (!releaseDate || new Date(releaseDate + 'T12:00:00').getDay() !== 1) return showMessage('Bitte einen gültigen Montag als Veröffentlichungstermin auswählen.', 'error');
       const episodeErrorResult = await db.from('episodes').update({
-        episode_number: Number($('episode-number').value),
+        episode_number: publishNumber,
         title: $('episode-title').value.trim() || 'Folge ' + activeEpisode.episode_number,
         release_date: releaseDate,
         status: 'published', published_at: new Date().toISOString(), updated_at: new Date().toISOString()
