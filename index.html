@@ -1233,7 +1233,7 @@
         const absent=day.getDay()===1?absences.filter(a=>a.start_date<=iso&&a.end_date>=iso):[];
         const cls=['calendar-day',day.getMonth()!==month?'outside':'',iso===today?'today':'',absent.length?'has-absence':''].filter(Boolean).join(' ');
         let event='';
-        if(ep){const state=ep.status==='published'?'published':ep.status==='recorded'?'recorded':'draft';const label=ep.status==='published'?'Veröffentlicht':ep.status==='recorded'?'Aufgenommen':'In Vorbereitung';event='<button type="button" class="calendar-event '+state+'" data-open-calendar-episode="'+ep.id+'"><strong>Folge '+escapeHTML(ep.episode_number)+'</strong>'+label+'</button>';}
+        if(ep){const state=ep.status==='published'?'published':ep.status==='recorded'?'recorded':'draft';const label=ep.status==='published'?'Veröffentlicht':ep.status==='recorded'?'Aufgenommen':'In Vorbereitung';event='<button type="button" class="calendar-event '+state+'" data-open-calendar-episode="'+ep.id+'"><strong>Folge '+escapeHTML(ep.episode_number)+'</strong>'+label+'</button>';}else if(day.getDay()===1){event='<span class="calendar-event draft"><strong>Veröffentlichung</strong>Noch nicht geplant</span>';}
         const away=absent.map(a=>'<span class="calendar-absence">'+escapeHTML(a.person)+' abwesend</span>').join('');
         cells+='<div class="'+cls+'"><div class="calendar-day-number">'+day.getDate()+'</div>'+event+away+'</div>';
       }
