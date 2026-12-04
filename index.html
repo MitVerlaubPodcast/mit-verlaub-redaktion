@@ -1028,9 +1028,13 @@
       if (!activeEpisode || activeEpisode.status !== 'draft') return;
       const ready = episodeLinkRows.length > 0 && episodeLinkRows.every(link => link.status === 'in_episode' || link.status === 'archived') && episodeLinkRows.some(link => link.status === 'in_episode');
       if (!ready) return showMessage('Bitte ordne zuerst alle Storys zu und markiere mindestens eine Story als „In der Folge“.', 'error');
+      const releaseDate = $('episode-release-date').value;
+      if (!releaseDate || new Date(releaseDate + 'T12:00:00').getDay() !== 1) return showMessage('Bitte einen gültigen Montag als Veröffentlichungstermin auswählen.', 'error');
+      const number = Number($('episode-number').value);
+      if (!Number.isInteger(number) || number < 1) return showMessage('Bitte eine gültige Folgenummer eingeben.', 'error');
       const button = $('record-episode-button');
       button.disabled = true; button.textContent = 'Wird gespeichert …';
-      const { error } = await db.from('episodes').update({ status: 'recorded', updated_at: new Date().toISOString() }).eq('id', activeEpisode.id);
+      const { error } = await db.from('episodes').update({ episode_number: number, title: $('episode-title').value.trim() || 'Folge ' + number, release_date: releaseDate, status: 'recorded', updated_at: new Date().toISOString() }).eq('id', activeEpisode.id);
       if (error) { button.disabled = false; button.textContent = 'Als aufgenommen markieren'; return showMessage('Aufnahme-Status konnte nicht gespeichert werden: ' + error.message, 'error'); }
       const id = activeEpisode.id;
       await loadEpisodes(); await openEpisode(id);
@@ -1175,9 +1179,15 @@
         }).eq('id', link.story_id);
         if (error) { button.textContent = 'Erneut versuchen'; showMessage('Eine Story konnte nicht veröffentlicht werden: ' + error.message + '. Die Folge wurde noch nicht als abgeschlossen markiert.', 'error'); return; }
       }
-      const { error: episodeError } = await db.from('episodes').update({
+      const releaseDate = $('episode-release-date').value;
+      if (!releaseDate || new Date(releaseDate + 'T12:00:00').getDay() !== 1) return showMessage('Bitte einen gültigen Montag als Veröffentlichungstermin auswählen.', 'error');
+      const episodeErrorResult = await db.from('episodes').update({
+        episode_number: Number($('episode-number').value),
+        title: $('episode-title').value.trim() || 'Folge ' + activeEpisode.episode_number,
+        release_date: releaseDate,
         status: 'published', published_at: new Date().toISOString(), updated_at: new Date().toISOString()
       }).eq('id', activeEpisode.id);
+      const episodeError = episodeErrorResult.error;
       if (episodeError) { showMessage('Die Storys wurden freigegeben, aber der Folgenstatus konnte nicht gespeichert werden: ' + episodeError.message, 'error'); return; }
       await loadEpisodes();
       await openEpisode(activeEpisode.id);
